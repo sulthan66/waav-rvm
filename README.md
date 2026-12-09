@@ -45,8 +45,8 @@ Python · OpenCV · YOLOv8 · TensorFlow / TensorFlow Lite · ByteTrack · Tkint
 
 Embedded computing and physical inspection are planned work, not technologies claimed as deployed.
 
-## Inspiration and ownership
+## Project ownership
 
-The initial idea was inspired by [ReLoopAI](https://reloopai.vercel.app/), an independent project. WAAV RVM is a separate initiative with its own implementation and development goals. No affiliation, ownership of ReLoopAI or use of its code is implied.
+WAAV RVM is an independent engineering initiative with its own implementation and development goals.
 
 This repository is intended to contain selected public documentation only. The underlying development repositories, private records, model files and credentials are not distributed here. No open-source licence is granted by this documentation package; publication and licensing remain the project owner's decisions.
