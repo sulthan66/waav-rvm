@@ -1,28 +1,25 @@
 # Software development
 
-## Stage 1 — Vision MVP
+## Early vision experimentation
 
-The initial project, WAAV RVM-01, was designed around laptop-based PET versus non-PET experimentation. The development history records resolving Python/TensorFlow compatibility issues with a separate Python environment, loading a bottle image successfully, and running initial model and decision scripts. The recorded image shape was 3024 × 3024 × 3.
+The project began with a laptop-based vision experiment. A bottle image was loaded successfully and initial model and decision scripts were explored. That demonstrated image processing, not accurate PET classification. TensorFlow Lite was considered for future lightweight deployment.
 
-That confirms an image-reading test, not successful PET classification. A lightweight quantised TensorFlow Lite model is a deployment goal; trained-model accuracy and embedded performance have not been established.
+## Integrated software development
 
-## Stage 2 — WAAV Smart Bin
+The subsequent Smart Bin workstream evolved into a reliable single-container simulation. See the [development journey](development-journey.md) for sprint outcomes.
 
-The next software workstream uses a laptop and phone camera rather than a finished physical machine. Its project README and system design describe:
+- A reproducible macOS dependency environment and isolated tests established a baseline.
+- Atomic local transactions and persistent logical deposit identity reduced duplicate-record risks.
+- Explicit machine states separated observation, confirmation, clearance, cancellation and recovery.
+- Recognition evidence was separated from material eligibility. The generic detector does not verify PET; camera input cannot authorize a simulated reward.
+- Persistent background synchronization and idempotent backend receipts support controlled offline recovery.
+- Separate local machine and administrator authorization restricts reporting and submission access.
+- Integration, failure-recovery and desktop tests exercised the combined simulation.
 
-- YOLO-based bottle detection and model-supported classes.
-- Tracking IDs and stable-batch handling to avoid repeatedly counting the same visible object.
-- A confirmation interface and simulated batch rewards.
-- Local CSV and SQLite transaction records.
-- An optional FastAPI service and local dashboard.
-- Test coverage intended for ledger writes, payout configuration and backend idempotency.
+Only explicitly synthetic eligible input can create a fictional reward. No real payment integration runs in the tested system. SQLite is authoritative; CSV is a derived review export.
 
-No tests were executed for this documentation release. The presence of tests or a documented feature is not evidence that it passes every case.
+## Evidence and limitations
 
-## Known limitations
+The [validation results](validation-results.md) record 107 unique automated tests and controlled endurance experiments. These support confidence in the tested software paths, not a claim of complete correctness or physical-machine performance. Human acceptance remains incomplete.
 
-The general-purpose model has a bottle class, but does not reliably identify aluminium cans and cannot establish PET material identity or whether a bottle contains liquid. A validated custom model and complementary inspection are needed. There is no verified physical intake, sorting or compaction mechanism. No production payout or user account service is claimed.
-
-## Engineering decisions
-
-Keep inference, user confirmation, transaction persistence and backend reporting logically separate. Use explicit states and measurable tests to establish reliability. Prefer simulated transaction data for demonstrations. Do not present synthetic output as operational data.
+The camera model has a generic bottle class and cannot establish material, condition, liquid content or actual deposit completion. A custom dataset, held-out evaluation and independently validated inspection are required before real acceptance decisions. See [vision research](vision-research.md).

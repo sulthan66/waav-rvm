@@ -1,13 +1,14 @@
-# Demonstration register
+# Demonstration and evidence register
 
-No demonstration media or measured test logs are included in this initial public documentation release. The following evidence should be added only after it has been reviewed for privacy, permissions and accuracy.
+This public repository does not contain raw demonstration recordings or private logs. Aggregate software results are documented in [validation results](../docs/validation-results.md).
 
-| Evidence ID | Intended evidence | Status |
+| Evidence | Recorded status | Public availability |
 | --- | --- | --- |
-| D01 | Screen recording of local image loading and inference experiment | Not attached |
-| D02 | Recording of a laptop/phone camera session with consented test objects | Not attached |
-| D03 | Prototype interface and local dashboard showing clearly labelled synthetic transactions | Not attached |
-| D04 | Test report with model revision, conditions and outcomes | Not attached |
-| D05 | Original hardware concept sketches, labelled as proposed | Not attached |
+| Early image-loading experiment | Documented | Summary only |
+| Live smartphone-camera diagnostic | Exploratory observations recorded | Summary in vision research |
+| Automated regression and endurance runs | Recorded internal results | Aggregate tables |
+| Scripted desktop and local dashboard run | Eleven stages passed | Aggregate summary |
+| Human acceptance | Incomplete | Status and limitations only |
+| Hardware concept | Proposed | Concept description only |
 
-Crop or redact usernames, local filesystem paths, device addresses, account details and personal identifiers. Do not share runtime databases, real transaction exports, credentials, private source code or third-party media without appropriate permission. Do not use an AI-generated illustration as a photograph of a working machine.
+Any future public media must be reviewed for consent, rights, privacy and accuracy. Remove account identifiers, device addresses, filesystem details and confidential records. Label synthetic transactions and conceptual illustrations clearly. Do not describe generated illustrations as photographs of a working machine.

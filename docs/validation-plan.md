@@ -1,17 +1,19 @@
 # Validation plan
 
-**No measured performance claims are made in this release.** This plan specifies what evidence should be collected before advancing the prototype.
+This page distinguishes evidence already collected from requirements for future work. See [validation results](validation-results.md) for recorded software measurements.
 
-| Test area | Evidence to collect | Current status |
+| Area | Current evidence | Next requirement |
 | --- | --- | --- |
-| Image reading | Successful load and recorded dimensions | Historical initial test documented |
-| Material recognition | Labelled held-out test set, confusion matrix, false acceptance/rejection counts | Pending |
-| Live tracking | Counts against known sample batches, repeated-frame and removal behaviour | Pending verified run |
-| Transaction integrity | Duplicate submission, failure and retry test results using synthetic records | Tests described; execution unverified |
-| Backend resilience | Expected behaviour on local service interruption and restoration | Pending |
-| Embedded performance | Measured inference latency and resource use | Planned |
-| Physical safety and reliability | Supervised inspection and safety validation before use | Planned |
+| Software regression | 107 unique tests passed | Independent review and repeatable runs on a replacement development system |
+| Transaction integrity | Controlled endurance and restart tests | Longer soaks, additional storage failure and operator acceptance tests |
+| Backend resilience | Controlled retries and local recovery | Secure transport, server identity and wider operational validation |
+| Human acceptance | Partial manual reconciliation | Complete witnessed workflow and responsiveness checks |
+| Camera tracking | Exploratory live-camera observations | Controlled labelled scenes, repeated trials and false-detection analysis |
+| Material recognition | Generic detector only | Grouped held-out evaluation, confusion matrix, false acceptance/rejection analysis |
+| Embedded performance | Not established | Measure on selected target hardware under controlled conditions |
+| Physical safety | Concept only | Qualified safety review and supervised validation |
+| Pilot | No deployment | Site permission, operational responsibility, security and economic assessment |
 
-Keep a record of the test date, code/model revision, test conditions, expected behaviour, actual behaviour and supporting evidence. Report failures as well as successes. Use only consented or synthetic data. Do not use real payments to validate the prototype.
+Record the test date, code/model revision, conditions, expected behavior and actual outcomes. Report failures as well as successes. Use synthetic transaction data and consented imagery. Do not use real payments to test the simulation.
 
-The private system design proposes 100 test batches without duplicate payouts and a 98% controlled acceptance-decision target. These are **proposed targets**, not measured outcomes; an appropriate test protocol and acceptance criteria must be defined before relying on them.
+No production or physical acceptance threshold has been demonstrated. Define suitable criteria and independent review before relying on any future target.

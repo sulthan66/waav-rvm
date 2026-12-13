@@ -1,10 +1,17 @@
 # Changelog
 
-## Initial documentation release — 2026-12-09
+## Engineering milestone documentation — 2026-12-13
 
-- Consolidates the vision MVP and Smart Bin software workstreams as parts of WAAV RVM.
-- Describes the current prototype separately from planned hardware and pilot work.
-- Records model limitations and validation requirements.
-- Includes a conceptual architecture illustration and a demonstration register.
+- Updates the public record to reflect six implementation sprints and the subsequent vision research sprint.
+- Describes the reliable single-container software simulation, separation of recognition and eligibility, atomic transactions, explicit clearance, and persistent offline synchronization.
+- Publishes aggregate internal software validation results and the remaining human acceptance limitations.
+- Adds the development journey, validation results and vision research pages.
+- Updates the architecture illustration, roadmap, security boundaries and evidence register.
 
-This entry documents preparation of public-facing materials, not a new software release or verified machine deployment.
+This is a documentation milestone, not a software release, hardware qualification or deployment announcement.
+
+## Initial documentation — 2026-12-09
+
+- Consolidated the initial vision experiment and Smart Bin software workstreams.
+- Distinguished the software prototype from proposed hardware and pilot work.
+- Documented model limitations, validation requirements and a demonstration register.
