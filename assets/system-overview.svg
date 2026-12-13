@@ -1,9 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-labelledby="title desc">
-<title id="title">WAAV RVM software and future physical architecture</title><desc id="desc">Documented software prototype from camera to recognition to confirmation to simulated reward and local records, with optional API and dashboard. Future physical machine requires independent inspection, controlled collection and validation.</desc>
-<rect width="920" height="470" rx="20" fill="#101513"/>
-<g font-family="system-ui, sans-serif" fill="#eef4ef"><text x="32" y="40" font-size="23" font-weight="700">WAAV RVM / SYSTEM OVERVIEW</text><text x="32" y="66" font-size="13" fill="#a9b9ad">Conceptual architecture • implementation described, not independently validated</text>
-<rect x="25" y="90" width="870" height="216" rx="13" stroke="#42584a" fill="#171f1a"/><text x="45" y="117" font-size="13" fill="#b6ef92" font-weight="700">DOCUMENTED SOFTWARE PROTOTYPE</text>
-<g stroke="#73927a" stroke-width="1.5" fill="none"><path d="M192 174H220 M362 174H390 M532 174H560 M702 174H730"/><path d="M803 210V229H630V246"/></g>
-<g fill="#25372b" stroke="#526e58"><rect x="45" y="137" width="147" height="73" rx="9"/><rect x="220" y="137" width="142" height="73" rx="9"/><rect x="390" y="137" width="142" height="73" rx="9"/><rect x="560" y="137" width="142" height="73" rx="9"/><rect x="730" y="137" width="145" height="73" rx="9"/><rect x="495" y="246" width="270" height="42" rx="8"/></g>
-<g font-size="14" font-weight="600" text-anchor="middle"><text x="118" y="167">Camera</text><text x="291" y="167">Vision / tracking</text><text x="461" y="167">Confirmation</text><text x="631" y="167">Simulated reward</text><text x="802" y="167">Local records</text><text x="630" y="273">Optional local API + dashboard</text></g><g font-size="11" fill="#b9c6bc" text-anchor="middle"><text x="118" y="188">Laptop + phone</text><text x="291" y="188">YOLO / ByteTrack</text><text x="461" y="188">Manual batch review</text><text x="631" y="188">No live payment</text><text x="802" y="188">SQLite / CSV</text></g>
-<rect x="25" y="329" width="870" height="114" rx="13" fill="#171f1a" stroke="#b6ef92" stroke-dasharray="6 5"/><text x="45" y="357" font-size="13" fill="#b6ef92" font-weight="700">PLANNED PHYSICAL MACHINE</text><text x="45" y="387" font-size="16">Inspection and independent sensing → validated acceptance → controlled collection</text><text x="45" y="416" font-size="13" fill="#a9b9ad">Requires model validation, supervised hardware integration, safety review and confirmed-deposit logic.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 610" role="img" aria-labelledby="title desc">
+<title id="title">WAAV RVM software architecture</title><desc id="desc">Camera diagnostics are isolated from synthetic reward processing. Synthetic observations pass through state control, atomic storage and background synchronization. Physical integration is planned.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52776a"/></marker></defs>
+<rect width="840" height="610" rx="18" fill="#f5f8f6"/>
+<g font-family="system-ui,Arial,sans-serif" fill="#153d31">
+<text x="32" y="43" font-size="24" font-weight="700">WAAV RVM | Software architecture</text>
+<text x="32" y="68" font-size="13" fill="#486458">Current simulation boundary · separate camera research · no live payments</text>
+<rect x="30" y="90" width="248" height="355" rx="14" fill="#e5eee9" stroke="#9ab6a9"/>
+<text x="48" y="118" font-size="13" font-weight="700">CAMERA RESEARCH</text>
+<rect x="48" y="140" width="212" height="52" rx="8" fill="#fff" stroke="#a3b9ae"/><text x="154" y="163" text-anchor="middle" font-size="14" font-weight="600">Phone / camera input</text><text x="154" y="179" text-anchor="middle" font-size="11">Experimental scenes</text>
+<path d="M154 193V220" stroke="#52776a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="221" width="212" height="52" rx="8" fill="#fff" stroke="#a3b9ae"/><text x="154" y="244" text-anchor="middle" font-size="14" font-weight="600">Generic detection</text><text x="154" y="260" text-anchor="middle" font-size="11">Structured observations</text>
+<path d="M154 274V301" stroke="#52776a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="48" y="302" width="212" height="52" rx="8" fill="#fff" stroke="#a3b9ae"/><text x="154" y="325" text-anchor="middle" font-size="14" font-weight="600">Diagnostic display</text><text x="154" y="341" text-anchor="middle" font-size="11">Research evidence only</text>
+<text x="154" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#8b492c">NO REWARD PATH</text>
+<rect x="294" y="90" width="516" height="355" rx="14" fill="#e1f0e6" stroke="#8ab69b"/>
+<text x="312" y="118" font-size="13" font-weight="700">SYNTHETIC TRANSACTION SIMULATION</text>
+<rect x="312" y="140" width="480" height="42" rx="8" fill="#fff" stroke="#8ab69b"/><text x="552" y="165" text-anchor="middle" font-size="14" font-weight="600">Explicitly synthetic eligible observation</text>
+<path d="M552 183V202" stroke="#52776a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="312" y="203" width="480" height="48" rx="8" fill="#fff" stroke="#8ab69b"/><text x="552" y="223" text-anchor="middle" font-size="14" font-weight="600">State controller + manual confirmation</text><text x="552" y="239" text-anchor="middle" font-size="11">Stable evidence · clearance · fault recovery</text>
+<path d="M552 252V272" stroke="#52776a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="312" y="273" width="480" height="48" rx="8" fill="#c2e3ce" stroke="#6b9a7d"/><text x="552" y="293" text-anchor="middle" font-size="14" font-weight="600">Atomic SQLite transaction</text><text x="552" y="309" text-anchor="middle" font-size="11">Authoritative local record · fictional reward</text>
+<path d="M552 322V336H404V350M552 336H650V350" fill="none" stroke="#52776a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="312" y="351" width="184" height="59" rx="8" fill="#fff" stroke="#8ab69b"/><text x="404" y="376" text-anchor="middle" font-size="14" font-weight="600">Derived CSV</text><text x="404" y="392" text-anchor="middle" font-size="11">Review export</text>
+<rect x="510" y="351" width="282" height="59" rx="8" fill="#fff" stroke="#8ab69b"/><text x="651" y="373" text-anchor="middle" font-size="14" font-weight="600">Background synchronization</text><text x="651" y="389" text-anchor="middle" font-size="11">Persistent retries → local API + dashboard</text>
+<rect x="30" y="465" width="780" height="105" rx="12" fill="#fff" stroke="#81938a" stroke-dasharray="6 5"/>
+<text x="48" y="493" font-size="13" font-weight="700">FUTURE PHYSICAL INTEGRATION — NOT IMPLEMENTED</text>
+<text x="48" y="520" font-size="14">Validated material inspection · independent deposit confirmation · supervised safe collection</text>
+<text x="48" y="544" font-size="12" fill="#486458">Requires separate evaluation, qualified safety review and deployment authorization.</text>
+<text x="32" y="593" font-size="11" fill="#486458">Conceptual software diagram · public engineering documentation</text>
+</g></svg>

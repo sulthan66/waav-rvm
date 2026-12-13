@@ -1,31 +1,31 @@
 # System architecture
 
-## Scope
+The present system is a single-container software simulation, not a deployed machine. The [overview diagram](../assets/system-overview.svg) separates experimental camera input from the synthetic transaction path.
 
-The current software concept and proposed physical machine are distinct. The diagram in the README illustrates that boundary, not a verified deployed system.
-
-## Current documented prototype
+## Implemented software layers
 
 | Layer | Responsibility |
 | --- | --- |
-| Input | Phone camera stream or local image capture for laboratory experimentation |
-| Vision | YOLOv8 detection and, where available, ByteTrack tracking identities |
-| Decision/UI | Stable batch display and manual confirmation in the prototype interface |
-| Reward | Simulated reward; a sandbox integration is described in the private project |
-| Records | SQLite and CSV transaction logging; unique transaction identifiers |
-| Optional local backend | FastAPI transaction service and operations dashboard |
+| Recognition | Structured observations of detected objects and their visual evidence |
+| Eligibility | Separates generic object recognition from material eligibility; unknown evidence does not qualify |
+| State controller | Requires stable evidence, confirmation and explicit clearance; supports cancellation, maintenance and fault recovery |
+| Transaction service | Commits one logical deposit, fictional reward and optional delivery state atomically |
+| SQLite | Authoritative local record of transactions and delivery state |
+| CSV | Derived export for review; not the source of truth |
+| Synchronization | Persistent pending work, bounded retries and acknowledgement validation |
+| Local backend | Idempotent receipt storage, separate machine and administrator authorization, operations dashboard |
 
-The documented workflow is camera input → detection and tracking → stable batch → manual confirmation → simulated reward → record. An optional backend receives transaction submissions. The design intends retries to be idempotent. These are implementation descriptions, not independently verified reliability results.
+## Two separate input paths
 
-## Intended machine
+- Camera research: phone or local camera → generic object detection → structured evidence and diagnostic display. No reward authorization.
+- Simulation: explicitly synthetic eligible observation → state controller → manual confirmation → atomic local transaction → derived CSV and optional background delivery → local backend and dashboard.
 
-The physical RVM would introduce an inspection zone, independent container validation, acceptance/rejection decisions, controlled collection and a confirmed-deposit transaction. Edge inference is a design goal so routine recognition need not depend entirely on connectivity.
+A committed logical deposit requires explicit simulated clearance before another deposit can be confirmed. This protects the logical workflow, not physical object passage. Backend delivery can recover after interruption without duplicating the receipt in the tested cases.
 
-A successful visual detection alone must not authorise a real reward. Physical deposit confirmation, validated material eligibility and error handling are prerequisites. Hardware safety, secure control and independently reviewed integration are future work.
+## Planned physical boundary
+
+Independent material and deposit verification, a controlled inspection environment, supervised collection, safe fault handling and validated physical integration remain future requirements. A camera detection by itself must never authorize a real reward. See [hardware concept](hardware-concept.md).
 
 ## Design trade-offs
 
-- Laptop-first prototyping reduces early hardware expenditure and separates model behaviour from mechanical complexity.
-- A general object detector supports initial experiments but cannot reliably establish material type or liquid content.
-- Unique transaction IDs address duplicate submission risks at the software level; physical duplicate-deposit prevention requires separate validation.
-- Local records support experimentation when a backend is unavailable; secure reconciliation is required before a live service.
+A laptop-first approach isolates software correctness from mechanical complexity. Single-container processing simplifies reasoning about deposit identity. Local persistence permits controlled offline simulation, and the backend is an independently reconciled reporting system. None of these choices establishes production safety, fraud resistance or physical throughput.

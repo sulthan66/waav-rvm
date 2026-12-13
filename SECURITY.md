@@ -1,13 +1,19 @@
 # Security and privacy
 
-This is a documentation-only repository. The machine and software remain in development and should not be treated as production-ready.
+This repository contains public documentation only. The current software is a local simulation and is not production-ready.
 
-## Public release boundary
+## Implemented local controls
 
-Do not publish private source repositories, raw camera recordings containing personal information, private datasets, model files with unclear redistribution rights, secrets, credentials, payment details, database files or raw transaction ledgers. Use redacted media and synthetic data.
+The tested software includes separate machine and administrator authorization, fail-closed credential handling, input validation, atomic transaction persistence, idempotent receipt handling and private local storage practices. Tests cover selected unauthorized requests and recovery cases.
+
+These controls are limited to a trusted local development environment. They do not establish production security, authenticated remote transport, cross-platform access control or resistance to physical fraud.
 
 ## Future deployment requirements
 
-The private design identifies authentication, protected transport, least privilege, input validation, idempotency, backups, auditability and reconciliation as requirements. These are design requirements, not claims of existing security controls. Any public deployment also requires competent physical safety review and privacy assessment.
+Before external operation, establish authenticated encrypted transport, credential lifecycle management, least privilege, monitoring, auditability, retention and reconciliation policies, backup and restore procedures, and independent security and physical safety review. No real payment service runs in the tested simulation.
 
-If you discover a sensitive disclosure or potential vulnerability, use a private reporting channel where available and avoid posting sensitive details in public issues. No dedicated security reporting service is configured in this package.
+## Publication boundary
+
+Do not publish private source or history, credentials, private datasets, identifying camera recordings, model files with unclear redistribution rights, payment details, databases, raw transaction ledgers or recovery materials. Use reviewed, redacted evidence and synthetic data.
+
+Report sensitive findings privately where a suitable channel exists rather than exposing them in public issues. No dedicated security reporting service is configured here.
